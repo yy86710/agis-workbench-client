@@ -1,0 +1,14 @@
+{
+  "name": "agis-workbench-client",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AGIS 农业工作台 Windows 桌面客户端",
+  "scripts": {
+    "tauri": "tauri",
+    "build:win": "tauri build",
+    "dev": "tauri dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
