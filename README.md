@@ -52,14 +52,15 @@ src-tauri\target\release\bundle\nsis\AGIS工作台_1.0.0_x64-setup.exe
 
 ## 更新怎么生效
 
-外壳里没有任何写死的页面，窗口地址在 `main.rs` 的 `APP_BASE` / `APP_ROUTE`：
+外壳里没有任何写死的页面，窗口地址在 `main.rs` 的 `APP_BASE` / `APP_QUERY` / `APP_ROUTE`：
 
 ```rust
-const APP_BASE: &str = "https://szaffc-portal.app.workbuddy.host";
-const APP_ROUTE: &str = "#/workbench";
+const APP_BASE: &str = "https://szaffc-portal.app.workbuddy.host/";
+const APP_QUERY: &str = "sharecode=ZGDTBTFKYV";
+const APP_ROUTE: &str = "";
 ```
 
-启动时会拼成 `https://.../?__r=<毫秒时间戳>#/workbench` 再打开，**时间戳每次不同，WebView2 无法命中磁盘缓存，必然回源取最新 HTML**。所以你平时改页面：
+启动时会拼成 `https://.../?sharecode=<分享码>&__r=<毫秒时间戳>` 再打开，**时间戳每次不同，WebView2 无法命中磁盘缓存，必然回源取最新 HTML**。所以你平时改页面：
 
 1. 把新的页面文件传到服务器原路径覆盖；
 2. 用户下次打开客户端（或按 F5 / Ctrl+R）就是新版。
@@ -74,7 +75,7 @@ const APP_ROUTE: &str = "#/workbench";
 |---|---|
 | 窗口标题（任务栏名字） | `src-tauri/src/main.rs` 的 `.title("AGIS 农业工作台")` |
 | 安装后显示的名字 | `src-tauri/tauri.conf.json` 的 `productName` |
-| 页面地址 | `src-tauri/src/main.rs` 的 `APP_BASE`、`APP_ROUTE` |
+| 页面地址 | `src-tauri/src/main.rs` 的 `APP_BASE`、`APP_QUERY`、`APP_ROUTE` |
 | 要不要真全屏（连标题栏都没有） | `main.rs` 里 `maximized(true)` 换成 `fullscreen(true)` |
 | 启动窗口大小 | `main.rs` 的 `.inner_size(1440.0, 900.0)` |
 | 图标 | 替换 `src-tauri/icons/source-logo.png` 后跑 `python3 tools/make-icons.py` |
