@@ -4,9 +4,10 @@
 
 use tauri::{WebviewUrl, WebviewWindowBuilder};
 
-/// 站点根地址（页面使用 hash 路由，例如 #/workbench）
-const APP_BASE: &str = "https://szaffc-portal.app.workbuddy.host";
-const APP_ROUTE: &str = "#/workbench";
+/// 站点根地址、入口查询串（分享码）与 hash 路由
+const APP_BASE: &str = "https://szaffc-portal.app.workbuddy.host/";
+const APP_QUERY: &str = "sharecode=ZGDTBTFKYV";
+const APP_ROUTE: &str = "";
 
 /// 每次启动都带一个毫秒时间戳参数，强制 WebView2 回源拉取最新 HTML，
 /// 不会命中磁盘缓存；服务器上的页面一改，客户端下次打开就是新版。
@@ -15,7 +16,7 @@ fn fresh_url() -> String {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis())
         .unwrap_or(0);
-    format!("{}?__r={}{}", APP_BASE, ts, APP_ROUTE)
+    format!("{}?{}&__r={}{}", APP_BASE, APP_QUERY, ts, APP_ROUTE)
 }
 
 /// F5 / Ctrl+R 刷新时同样带上时间戳，手动刷新也能立刻拿到最新页面。
